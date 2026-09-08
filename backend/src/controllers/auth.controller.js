@@ -4,6 +4,7 @@ const jwt = require('jsonwebtoken');
 const { sendRegistrationEmail } = require('../service/email.service');
 const blackListModel = require('../models/blackList.model');
 
+
 async function registerUser(req, res) {
     try {
         const { name, email, password } = req.body;
@@ -82,6 +83,15 @@ async function logoutUser(req, res) {
         console.error('Error logging out user:', error);
     }
 }
+ async function getCurrentUser(req, res) {
+    res.status(200).json({
+        user: {
+            id: req.user._id,
+            name: req.user.name,
+            email: req.user.email
+        }
+    });
+}
   
 
-module.exports = { registerUser ,loginUser, logoutUser};
+module.exports = { registerUser ,loginUser, logoutUser, getCurrentUser};

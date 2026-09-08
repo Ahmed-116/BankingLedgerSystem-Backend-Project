@@ -22,6 +22,14 @@ const accountSchema=new mongoose.Schema({
             type:String,
             required:[true,"Currency is required"],
             default:"PKR"
+        },
+        type:{
+            type:String,
+            enum:{
+                values:["savings","current"],
+                message:"Type must be either savings or current",
+            },
+            default:"savings"
         }
     },{
         timestamps:true

@@ -2,9 +2,22 @@ const accountModel = require('../models/account.model');
 
 async function createAccount(req, res) {
     const user=req.user;
+    const {type,currency}=req.body;
+    if(type && !["savings","current"].includes(type)){
+        return res.status(400).json({
+            message:"Type must be either savings or current"
+        });
+    }
+    if(currency && !["PKR","USD","EUR"].includes(currency)){
+        return res.status(400).json({
+            message:"Currency must be either PKR, USD or EUR"
+        });
+    }
 
     const account=await accountModel.create({
         user:user._id,
+        type:type || "savings",
+        currency:currency || "PKR"
     })
     res.status(201).json({
         message:"Account created successfully",
